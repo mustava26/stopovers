@@ -14,7 +14,7 @@ import java.io.File
 import java.net.URL
 
 // CHANGE YOURNAME to your GitHub username
-const val DATA_URL = "https://YOURNAME.github.io/stopovers/venues.json"
+const val DATA_URL = "https://mustava26.github.io/stopovers/venues.json"
 
 class MainActivity : AppCompatActivity() {
 
