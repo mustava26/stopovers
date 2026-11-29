@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "data_version": 2,
- "min_app_version": 1,
+ "min_app_version": 2,
  "updated": "2026-11-28",
  "venues": [
   {"id":"V0001","name":"The Red Lion UPDATED","type":"pub","address":"1 High Street, Market Harborough","postcode":"LE16 7AA","lat":52.4786,"lng":-0.9220,"phone":"01632 960001","cost":"Free if you eat","vans":3,"facilities":["none"],"notes":"Park at the back of the car park. Ask at the bar first.","last_verified":"2026-10-02","status":"active"},
