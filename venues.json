@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
- "data_version": 1,
+ "data_version": 2,
  "min_app_version": 1,
  "updated": "2026-11-28",
  "venues": [
-  {"id":"V0001","name":"The Red Lion (sample)","type":"pub","address":"1 High Street, Market Harborough","postcode":"LE16 7AA","lat":52.4786,"lng":-0.9220,"phone":"01632 960001","cost":"Free if you eat","vans":3,"facilities":["none"],"notes":"Park at the back of the car park. Ask at the bar first.","last_verified":"2026-10-02","status":"active"},
+  {"id":"V0001","name":"The Red Lion UPDATED","type":"pub","address":"1 High Street, Market Harborough","postcode":"LE16 7AA","lat":52.4786,"lng":-0.9220,"phone":"01632 960001","cost":"Free if you eat","vans":3,"facilities":["none"],"notes":"Park at the back of the car park. Ask at the bar first.","last_verified":"2026-10-02","status":"active"},
   {"id":"V0002","name":"The Fox and Hounds (sample)","type":"pub","address":"Church Lane, Ashbourne","postcode":"DE6 1AA","lat":53.0170,"lng":-1.7330,"phone":"01632 960002","cost":"Free","vans":2,"facilities":["water"],"notes":"Level gravel area. Quiet at night.","last_verified":"2026-09-18","status":"active"},
   {"id":"V0003","name":"Hilltop Farm Shop (sample)","type":"farm","address":"Hilltop Farm, Cirencester","postcode":"GL7 5AA","lat":51.7190,"lng":-1.9680,"phone":"01632 960003","cost":"£10 per night","vans":5,"facilities":["water","electric","toilets"],"notes":"Farm shop sells breakfast items.","last_verified":"2026-08-30","status":"active"},
   {"id":"V0004","name":"The Anchor Inn (sample)","type":"pub","address":"Harbour Road, Whitby","postcode":"YO21 3AA","lat":54.4858,"lng":-0.6150,"phone":"01632 960004","cost":"Free if you eat","vans":2,"facilities":["none"],"notes":"Sea views. Can be busy at weekends.","last_verified":"2026-07-12","status":"active"},
