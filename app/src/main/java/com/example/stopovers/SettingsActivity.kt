@@ -6,9 +6,11 @@ import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 
 class SettingsActivity : AppCompatActivity() {
+    override fun onSupportNavigateUp(): Boolean { finish(); return true }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         title = "Settings"
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         val p = Data.prefs(this)
         val pad = (16 * resources.displayMetrics.density).toInt()
 
