@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONObject
 
 class VenueListActivity : AppCompatActivity() {
+    override fun onSupportNavigateUp(): Boolean { finish(); return true }
     private val shown = mutableListOf<JSONObject>()
     private val countyKeys = mutableListOf("")
     private val countyLabels = mutableListOf("All counties")
@@ -26,6 +27,7 @@ class VenueListActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         title = "Search venues"
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         val d = resources.displayMetrics.density
         fun px(n: Int) = (n * d).toInt()
 
