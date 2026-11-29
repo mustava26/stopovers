@@ -6,10 +6,13 @@ import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ListView
+import android.widget.Spinner
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import org.json.JSONObject
@@ -26,12 +29,25 @@ class MainActivity : AppCompatActivity() {
     private lateinit var adapter: ArrayAdapter<String>
     private lateinit var status: TextView
     private lateinit var search: EditText
+    private lateinit var spinner: Spinner
+    private val countyKeys = mutableListOf("")          // "" = all counties
+    private val countyLabels = mutableListOf("All counties")
+    private lateinit var countyAdapter: ArrayAdapter<String>
     private var dataVersion = 0
     private val cache by lazy { File(filesDir, "venues.json") }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        countyAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, countyLabels)
+        spinner = Spinner(this).apply {
+            adapter = countyAdapter
+            setPadding(32, 16, 32, 0)
+            onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) { applyFilter() }
+                override fun onNothingSelected(p: AdapterView<*>?) {}
+            }
+        }
         search = EditText(this).apply {
             hint = "Search name, town, county, postcode"
             setSingleLine()
@@ -51,6 +67,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
+            addView(spinner)
             addView(search)
             addView(status)
             addView(list)
@@ -90,6 +107,16 @@ class MainActivity : AppCompatActivity() {
                 { it.optString("name").lowercase() }
             ))
             dataVersion = root.getInt("data_version")
+
+            // Rebuild the county dropdown, keeping the current choice if it still exists
+            val previous = selectedCounty()
+            val counts = all.groupingBy { it.optString("county") }.eachCount()
+                .filterKeys { it.isNotEmpty() }.toSortedMap(compareBy<String> { it.lowercase() })
+            countyKeys.clear(); countyLabels.clear()
+            countyKeys.add(""); countyLabels.add("All counties")
+            for ((k, n) in counts) { countyKeys.add(k); countyLabels.add("$k ($n)") }
+            countyAdapter.notifyDataSetChanged()
+            spinner.setSelection(countyKeys.indexOf(previous).coerceAtLeast(0))
             applyFilter()
             true
         } catch (e: Exception) {
@@ -97,10 +124,15 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun selectedCounty(): String =
+        countyKeys.getOrElse(spinner.selectedItemPosition) { "" }
+
     private fun applyFilter() {
+        val county = selectedCounty()
         val words = search.text.toString().trim().lowercase().split(" ").filter { it.isNotEmpty() }
         venues.clear(); names.clear()
         for (v in all) {
+            if (county.isNotEmpty() && v.optString("county") != county) continue
             val hay = listOf("name", "address", "county", "postcode", "type")
                 .joinToString(" ") { v.optString(it) }.lowercase()
             if (words.all { hay.contains(it) }) {
