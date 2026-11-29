@@ -1,10 +1,13 @@
-package com.example.stopovers   // <-- keep the package line Android Studio gave YOUR file
+package com.example.stopovers
 
 import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.widget.ArrayAdapter
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
@@ -13,21 +16,33 @@ import org.json.JSONObject
 import java.io.File
 import java.net.URL
 
-// CHANGE YOURNAME to your GitHub username
 const val DATA_URL = "https://mustava26.github.io/stopovers/venues.json"
 
 class MainActivity : AppCompatActivity() {
 
+    private val all = mutableListOf<JSONObject>()
     private val venues = mutableListOf<JSONObject>()
     private val names = mutableListOf<String>()
     private lateinit var adapter: ArrayAdapter<String>
     private lateinit var status: TextView
+    private lateinit var search: EditText
+    private var dataVersion = 0
     private val cache by lazy { File(filesDir, "venues.json") }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        status = TextView(this).apply { setPadding(32, 24, 32, 24); text = "Loading..." }
+        search = EditText(this).apply {
+            hint = "Search name, town, county, postcode"
+            setSingleLine()
+            setPadding(32, 24, 32, 24)
+            addTextChangedListener(object : TextWatcher {
+                override fun afterTextChanged(s: Editable?) { applyFilter() }
+                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            })
+        }
+        status = TextView(this).apply { setPadding(32, 8, 32, 16); text = "Loading..." }
         adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, names)
         val list = ListView(this).apply {
             adapter = this@MainActivity.adapter
@@ -36,14 +51,13 @@ class MainActivity : AppCompatActivity() {
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
+            addView(search)
             addView(status)
             addView(list)
         })
 
-        // 1. Show the saved copy straight away (works offline)
         if (cache.exists()) show(cache.readText())
 
-        // 2. Then try to fetch the latest edition from the website
         Thread {
             try {
                 val text = URL(DATA_URL).readText()
@@ -58,7 +72,6 @@ class MainActivity : AppCompatActivity() {
         return try {
             val root = JSONObject(text)
 
-            // Forced-update check
             @Suppress("DEPRECATION")
             val myVersion = packageManager.getPackageInfo(packageName, 0).versionCode.toLong()
             if (root.optLong("min_app_version", 1) > myVersion) {
@@ -69,24 +82,40 @@ class MainActivity : AppCompatActivity() {
             }
 
             val arr = root.getJSONArray("venues")
-            venues.clear(); names.clear()
-            for (i in 0 until arr.length()) {
-                val v = arr.getJSONObject(i)
-                venues.add(v)
-                val closed = if (v.getString("status") == "closed") "  [CLOSED]" else ""
-                names.add("${v.getString("name")}$closed\n${v.getString("type")} · ${v.getString("postcode")}")
-            }
-            adapter.notifyDataSetChanged()
-            status.text = "Data version ${root.getInt("data_version")} · ${venues.size} venues"
+            all.clear()
+            for (i in 0 until arr.length()) all.add(arr.getJSONObject(i))
+            // Sort by county, then name, whatever order the file is in
+            all.sortWith(compareBy<JSONObject>(
+                { it.optString("county").lowercase() },
+                { it.optString("name").lowercase() }
+            ))
+            dataVersion = root.getInt("data_version")
+            applyFilter()
             true
         } catch (e: Exception) {
             false
         }
     }
 
+    private fun applyFilter() {
+        val words = search.text.toString().trim().lowercase().split(" ").filter { it.isNotEmpty() }
+        venues.clear(); names.clear()
+        for (v in all) {
+            val hay = listOf("name", "address", "county", "postcode", "type")
+                .joinToString(" ") { v.optString(it) }.lowercase()
+            if (words.all { hay.contains(it) }) {
+                venues.add(v)
+                val closed = if (v.optString("status") == "closed") "  [CLOSED]" else ""
+                names.add("${v.optString("name")}$closed\n${v.optString("county")} · ${v.optString("type")} · ${v.optString("postcode")}")
+            }
+        }
+        adapter.notifyDataSetChanged()
+        status.text = "Data version $dataVersion · showing ${venues.size} of ${all.size}"
+    }
+
     private fun showDetails(v: JSONObject) {
         val facilities = v.getJSONArray("facilities").let { a -> (0 until a.length()).joinToString(", ") { a.getString(it) } }
-        val msg = "${v.getString("address")}\n${v.getString("postcode")}\n\n" +
+        val msg = "${v.getString("address")}\n${v.optString("county")}\n${v.getString("postcode")}\n\n" +
             "Phone: ${v.getString("phone")}\nCost: ${v.getString("cost")}\n" +
             "Vans: ${v.getInt("vans")}\nFacilities: $facilities\n\n" +
             "${v.getString("notes")}\n\nLast verified: ${v.getString("last_verified")}"
