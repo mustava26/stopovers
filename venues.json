@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "data_version": 6,
+ "data_version": 8,
  "min_app_version": 1,
  "updated": "2026-11-30",
  "venues": [
@@ -14,7 +14,7 @@
   {"id":"V0008","name":"The Crown Hotel (sample)","type":"pub","address":"Market Square, Penrith","county":"Cumbria","postcode":"CA11 7AA","lat":54.664,"lng":-2.753,"phone":"01632 960008","cost":"Free if you eat","vans":2,"facilities":["none"],"notes":"Handy for the Lake District.","last_verified":"2026-04-03","status":"active","thumb":"img/thumb/V0008.jpg"},
   {"id":"V0009","name":"Meadow View Vineyard (sample)","type":"vineyard","address":"Meadow Lane, Canterbury","county":"Kent","postcode":"CT4 5AA","lat":51.24,"lng":1.05,"phone":"01632 960009","cost":"Free with wine tasting","vans":4,"facilities":["water"],"notes":"Booking essential.","last_verified":"2026-08-08","status":"active"},
   {"id":"V0010","name":"The Old Mill Inn (sample)","type":"pub","address":"Mill Road, Hay-on-Wye","county":"Mid Wales","postcode":"HR3 5AA","lat":52.075,"lng":-3.125,"phone":"01632 960010","cost":"Free","vans":2,"facilities":["none"],"notes":"Closed for refurbishment.","last_verified":"2026-02-11","status":"closed"},
-  {"id":"V0011","name":"The Oak Inn","type":"pub","address":"1 Jubilee Barns, Defford","county":"Worcester","postcode":"WR8 9BW","lat":52.082,"lng":-2.137,"phone":"07745 261356","cost":"£20 per night off the tab","vans":0,"facilities":["none"],"notes":"","last_verified":"2026-11-29","status":"active"},
+  {"id":"V0011","name":"The Oak Inn","type":"pub","address":"1 Jubilee Barns, Defford","county":"Worcester","postcode":"WR8 9BW","lat":52.082,"lng":-2.137,"phone":"07745 261356","cost":"£20 per night off the tab","vans":0,"facilities":["none"],"notes":"","last_verified":"2026-11-29","status":"active","thumb":"img/thumb/V0011.jpg"},
   {"id":"V0012","name":"The Clifton at Warton","type":"pub","address":"135 Lytham Road, Warton, Preston","county":"Lancashire","postcode":"PR4 1AD","lat":53.75,"lng":-2.892,"phone":"01772 983171","cost":"","vans":0,"facilities":[],"notes":"Tuesday to Sunday","last_verified":"2026-11-29","status":"active","thumb":"img/thumb/V0012.jpg"}
  ]
 }
