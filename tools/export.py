@@ -2,7 +2,7 @@
 Run from anywhere:  python tools/export.py     (needs:  pip install pillow)
 Put each venue's photo in tools/images/ and write its filename in the 'photo' column.
 Venues with a photo get a 'thumb' entry in venues.json; venues without one don't."""
-import csv, json, sys
+import csv, json, re, sys
 from pathlib import Path
 from PIL import Image, ImageOps
 
@@ -11,12 +11,29 @@ ROOT = HERE.parent
 REQUIRED = ["id", "name", "type", "address", "county", "postcode", "lat", "lng", "phone", "status"]
 
 def main():
-    rows = list(csv.DictReader(open(HERE / "venues.csv", encoding="utf-8-sig")))
+    csv_path = HERE / "venues.csv"
+    with open(csv_path, encoding="utf-8-sig", newline="") as fh:
+        reader = csv.DictReader(fh)
+        rows, fields = list(reader), reader.fieldnames
+    # --- auto-fixes, saved back to venues.csv ---
+    used = [int(m.group(1)) for r in rows if (m := re.fullmatch(r"V(\d+)", (r.get("id") or "").strip()))]
+    nxt, fixed = max(used, default=0) + 1, []
+    for r in rows:
+        if not (r.get("id") or "").strip() and (r.get("name") or "").strip():
+            r["id"] = f"V{nxt:04d}"; nxt += 1; fixed.append(f"{r['name']}: id {r['id']}")
+        ph = (r.get("phone") or "").strip()
+        if ph.isdigit() and len(ph) == 10 and not ph.startswith("0"):   # spreadsheet dropped the leading 0
+            r["phone"] = "0" + ph; fixed.append(f"{r.get('name')}: phone {r['phone']}")
+    if fixed:
+        with open(csv_path, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
+        print("Fixed in venues.csv:"); [print("  +", f) for f in fixed]
     errors, seen, venues = [], set(), []
     thumbs = ROOT / "img" / "thumb"
     thumbs.mkdir(parents=True, exist_ok=True)
     for n, r in enumerate(rows, start=2):
         r = {k: (v or "").strip() for k, v in r.items() if k}
+        if not any(r.values()): continue            # skip empty rows
         where = f"row {n} ({r.get('id') or '?'})"
         errors += [f"{where}: missing {f}" for f in REQUIRED if not r.get(f)]
         if r.get("id") in seen: errors.append(f"{where}: duplicate id")

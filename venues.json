@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "data_version": 5,
+ "data_version": 6,
  "min_app_version": 1,
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "venues": [
   {"id":"V0001","name":"The Red Lion (sample)","type":"pub","address":"1 High Street, Market Harborough","county":"Leicestershire","postcode":"LE16 7AA","lat":52.4786,"lng":-0.922,"phone":"01632 960001","cost":"Free if you eat","vans":3,"facilities":["none"],"notes":"Park at the back of the car park. Ask at the bar first.","last_verified":"2026-10-02","status":"active","thumb":"img/thumb/V0001.jpg"},
   {"id":"V0002","name":"The Fox and Hounds (sample)","type":"pub","address":"Church Lane, Ashbourne","county":"Derbyshire","postcode":"DE6 1AA","lat":53.017,"lng":-1.733,"phone":"01632 960002","cost":"Free","vans":2,"facilities":["water"],"notes":"Level gravel area. Quiet at night.","last_verified":"2026-09-18","status":"active","thumb":"img/thumb/V0002.jpg"},
@@ -13,6 +13,8 @@
   {"id":"V0007","name":"Riverside Cricket Club (sample)","type":"club","address":"Mill Lane, Ludlow","county":"Shropshire","postcode":"SY8 1AA","lat":52.368,"lng":-2.716,"phone":"01632 960007","cost":"£5 donation","vans":6,"facilities":["water","electric"],"notes":"Hard standing. Contact the secretary first.","last_verified":"2026-05-14","status":"active","thumb":"img/thumb/V0007.jpg"},
   {"id":"V0008","name":"The Crown Hotel (sample)","type":"pub","address":"Market Square, Penrith","county":"Cumbria","postcode":"CA11 7AA","lat":54.664,"lng":-2.753,"phone":"01632 960008","cost":"Free if you eat","vans":2,"facilities":["none"],"notes":"Handy for the Lake District.","last_verified":"2026-04-03","status":"active","thumb":"img/thumb/V0008.jpg"},
   {"id":"V0009","name":"Meadow View Vineyard (sample)","type":"vineyard","address":"Meadow Lane, Canterbury","county":"Kent","postcode":"CT4 5AA","lat":51.24,"lng":1.05,"phone":"01632 960009","cost":"Free with wine tasting","vans":4,"facilities":["water"],"notes":"Booking essential.","last_verified":"2026-08-08","status":"active"},
-  {"id":"V0010","name":"The Old Mill Inn (sample)","type":"pub","address":"Mill Road, Hay-on-Wye","county":"Mid Wales","postcode":"HR3 5AA","lat":52.075,"lng":-3.125,"phone":"01632 960010","cost":"Free","vans":2,"facilities":["none"],"notes":"Closed for refurbishment.","last_verified":"2026-02-11","status":"closed"}
+  {"id":"V0010","name":"The Old Mill Inn (sample)","type":"pub","address":"Mill Road, Hay-on-Wye","county":"Mid Wales","postcode":"HR3 5AA","lat":52.075,"lng":-3.125,"phone":"01632 960010","cost":"Free","vans":2,"facilities":["none"],"notes":"Closed for refurbishment.","last_verified":"2026-02-11","status":"closed"},
+  {"id":"V0011","name":"The Oak Inn","type":"pub","address":"1 Jubilee Barns, Defford","county":"Worcester","postcode":"WR8 9BW","lat":52.082,"lng":-2.137,"phone":"07745 261356","cost":"£20 per night off the tab","vans":0,"facilities":["none"],"notes":"","last_verified":"2026-11-29","status":"active"},
+  {"id":"V0012","name":"The Clifton at Warton","type":"pub","address":"135 Lytham Road, Warton, Preston","county":"Lancashire","postcode":"PR4 1AD","lat":53.75,"lng":-2.892,"phone":"01772 983171","cost":"","vans":0,"facilities":[],"notes":"Tuesday to Sunday","last_verified":"2026-11-29","status":"active","thumb":"img/thumb/V0012.jpg"}
  ]
 }
