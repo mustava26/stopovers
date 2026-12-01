@@ -35,6 +35,12 @@ object Data {
         }
     } catch (e: Exception) { false }
 
+    /** Loads the saved copy if nothing is in memory yet (used by screens opened directly). */
+    fun ensure(c: Context) {
+        val f = File(c.filesDir, "venues.json")
+        if (all.isEmpty() && f.exists()) parse(c, f.readText())
+    }
+
     /** Shows the saved copy at once, then fetches the latest. done(true) = fetched online. */
     fun refresh(c: Context, done: (Boolean) -> Unit) {
         val cache = File(c.filesDir, "venues.json")

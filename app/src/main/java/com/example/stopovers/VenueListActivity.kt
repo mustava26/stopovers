@@ -1,8 +1,6 @@
 package com.example.stopovers
 
-import android.app.AlertDialog
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -70,7 +68,9 @@ class VenueListActivity : AppCompatActivity() {
         }
         val list = ListView(this).apply {
             adapter = this@VenueListActivity.adapter
-            setOnItemClickListener { _, _, i, _ -> showDetails(shown[i]) }
+            setOnItemClickListener { _, _, i, _ ->
+                startActivity(Intent(this@VenueListActivity, VenueDetailActivity::class.java).putExtra("id", shown[i].optString("id")))
+            }
         }
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; fitsSystemWindows = true
@@ -102,21 +102,5 @@ class VenueListActivity : AppCompatActivity() {
         }
         adapter.notifyDataSetChanged()
         status.text = "Showing ${shown.size} venues (filters set in Settings)"
-    }
-
-    private fun showDetails(v: JSONObject) {
-        val fac = v.optJSONArray("facilities")?.let { a -> (0 until a.length()).joinToString(", ") { a.getString(it) } } ?: ""
-        val msg = "${v.optString("address")}\n${v.optString("county")}\n${v.optString("postcode")}\n\n" +
-            "Phone: ${v.optString("phone")}\nCost: ${v.optString("cost")}\nVans: ${v.optInt("vans")}\nFacilities: $fac\n\n" +
-            "${v.optString("notes")}\n\nLast verified: ${v.optString("last_verified")}"
-        AlertDialog.Builder(this).setTitle(v.optString("name")).setMessage(msg)
-            .setPositiveButton("Navigate") { _, _ ->
-                val ll = "${v.getDouble("lat")},${v.getDouble("lng")}"
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:$ll?q=$ll")))
-            }
-            .setNeutralButton("Call") { _, _ ->
-                startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + v.optString("phone").replace(" ", ""))))
-            }
-            .setNegativeButton("Close", null).show()
     }
 }
