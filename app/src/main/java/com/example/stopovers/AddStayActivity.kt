@@ -121,7 +121,8 @@ class AddStayActivity : AppCompatActivity() {
         }, Looper.getMainLooper())
     }
 
-    private fun savePhoto(uri: Uri, out: File): Boolean = try {
+    private fun savePhoto(uri: Uri, out: File): Boolean {
+        return try {
         val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, o) }
         var s = 1; while (o.outWidth / s > 2000) s *= 2
@@ -134,7 +135,8 @@ class AddStayActivity : AppCompatActivity() {
         if (rot != 0f) b = Bitmap.createBitmap(b, 0, 0, b.width, b.height, Matrix().apply { postRotate(rot) }, true)
         out.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 82, it) }   // re-saving drops hidden GPS data
         true
-    } catch (e: Exception) { false }
+        } catch (e: Exception) { false }
+    }
 
     private fun save() {
         if (name.text.isBlank()) { toast("Please enter a name"); return }
