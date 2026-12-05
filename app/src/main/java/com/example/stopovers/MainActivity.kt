@@ -37,6 +37,7 @@ class MainActivity : AppCompatActivity() {
             addView(text("Pubs, farms and clubs that welcome campervans and motorhomes for the night.", 16f))
             addView(button("Search venues", VenueListActivity::class.java))
             addView(button("Settings", SettingsActivity::class.java))
+            addView(button("My stays", StaysActivity::class.java))
             addView(info)
         })
         showInfo(null)
